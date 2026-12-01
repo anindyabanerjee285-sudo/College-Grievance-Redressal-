@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard | CGRS{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">ADMINISTRATION</div><h1>Grievance overview</h1><p class="muted">Review cases, coordinate departments and monitor resolution.</p></div><a class="btn primary" href="{{ url_for('reports') }}">Generate report ↗</a></div>
+<div class="stats-grid">
+  <div class="stat-card"><span>Total grievances</span><strong>{{ total }}</strong><small>All submissions</small></div>
+  <div class="stat-card"><span>Students registered</span><strong>{{ students }}</strong><small>Portal accounts</small></div>
+  <div class="stat-card"><span>Under review</span><strong>{{ counts.get('Under Review',0) + counts.get('Submitted',0) }}</strong><small>Needs attention</small></div>
+  <div class="stat-card"><span>Resolved</span><strong>{{ counts.get('Resolved',0) }}</strong><small>Successfully closed</small></div>
+</div>
+<div class="section-heading"><div><h2>Recently submitted</h2><p class="muted">Open a case to assign it or update its status.</p></div><a class="text-link" href="{{ url_for('grievances') }}">All grievances →</a></div>
+{% if recent %}
+<div class="table-wrap"><table><thead><tr><th>Grievance ID</th><th>Student</th><th>Subject</th><th>Category</th><th>Status</th><th></th></tr></thead><tbody>
+{% for g in recent %}<tr><td class="id-cell">{{ g.grievance_id }}</td><td>{{ g.student_name }}<small class="subline">{{ g.roll_number }}</small></td><td class="subject-cell">{{ g.subject }}</td><td>{{ g.category }}</td><td><span class="status status-{{ g.status|lower|replace(' ','-') }}">{{ g.status }}</span></td><td><a class="text-link" href="{{ url_for('grievance_detail', gid=g.grievance_id) }}">Manage →</a></td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<div class="empty-state"><div class="empty-icon">▤</div><h3>No grievances received</h3><p>Submitted student grievances will appear here.</p></div>{% endif %}
+{% endblock %}

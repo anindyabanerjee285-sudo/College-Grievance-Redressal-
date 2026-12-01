@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Student login | CGRS{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="dot"></span> STUDENT SUPPORT PORTAL</div>
+    <h1>Your concern matters.<br><em>We’re here to listen.</em></h1>
+    <p>Submit a grievance, follow its progress, and stay informed throughout the resolution process.</p>
+    <div class="hero-points"><span>✓ Private student access</span><span>✓ Trackable grievance ID</span><span>✓ Status updates</span></div>
+  </div>
+  <div class="login-card">
+    <div class="card-icon">↗</div>
+    <h2>Student sign in</h2><p class="muted">Use your registered email or roll number.</p>
+    <form method="post" action="{{ url_for('student_login') }}">
+      <label>Email or roll number</label><input name="identity" placeholder="e.g. 23CSE001 or you@college.edu" required autocomplete="username">
+      <label>Password</label><input name="password" type="password" placeholder="Enter your password" required autocomplete="current-password">
+      <button class="btn primary full" type="submit">Sign in <span>→</span></button>
+    </form>
+    <div class="card-bottom">New student? <a href="{{ url_for('register') }}">Create an account</a></div>
+    <div class="secure-note">🔒 Your account details are protected.</div>
+  </div>
+</section>
+<section class="feature-row">
+  <article><span class="feature-icon">01</span><h3>Raise a concern</h3><p>Share academic, infrastructure or student-welfare issues in one place.</p></article>
+  <article><span class="feature-icon">02</span><h3>Track progress</h3><p>Use your unique grievance ID to follow status changes and remarks.</p></article>
+  <article><span class="feature-icon">03</span><h3>Get a resolution</h3><p>View the department assignment and final resolution details.</p></article>
+</section>
+{% endblock %}

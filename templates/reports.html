@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Reports | CGRS{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">REPORTING & ANALYTICS</div><h1>Grievance reports</h1><p class="muted">Filter grievance records by submission date, category and status.</p></div></div>
+<form method="get" class="panel filter-panel"><div class="field"><label>Submission date</label><input type="date" name="date" value="{{ date }}"></div><div class="field"><label>Category</label><select name="category"><option value="">All categories</option>{% for c in categories %}<option value="{{ c }}" {% if category==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div><div class="field"><label>Status</label><select name="status"><option value="">All statuses</option>{% for s in statuses %}<option value="{{ s }}" {% if status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div><div class="filter-actions"><button class="btn primary" type="submit">Apply filters</button><a class="btn secondary" href="{{ url_for('reports') }}">Clear</a></div></form>
+<div class="section-heading"><div><h2>Report results</h2><p class="muted">{{ grievances|length }} record(s) matched the selected criteria.</p></div>{% if grievances %}<a class="btn secondary" href="{{ url_for('export_report', date=date, category=category, status=status) }}">↓ Export CSV</a>{% endif %}</div>
+{% if grievances %}
+<div class="table-wrap"><table><thead><tr><th>Grievance ID</th><th>Student</th><th>Subject</th><th>Category</th><th>Submitted</th><th>Status</th><th></th></tr></thead><tbody>
+{% for g in grievances %}<tr><td class="id-cell">{{ g.grievance_id }}</td><td>{{ g.student_name }}<small class="subline">{{ g.roll_number }}</small></td><td class="subject-cell">{{ g.subject }}</td><td>{{ g.category }}</td><td>{{ g.created_at|pretty_date }}</td><td><span class="status status-{{ g.status|lower|replace(' ','-') }}">{{ g.status }}</span></td><td><a class="text-link" href="{{ url_for('grievance_detail', gid=g.grievance_id) }}">Open →</a></td></tr>{% endfor %}
+</tbody></table></div>
+{% elif searched %}<div class="empty-state"><div class="empty-icon">⌕</div><h3>No records found</h3><p>Try changing the date, category or status filters.</p></div>
+{% else %}<div class="empty-state"><div class="empty-icon">▤</div><h3>No grievance records yet</h3><p>Reports will appear here after students submit grievances.</p></div>{% endif %}
+{% endblock %}

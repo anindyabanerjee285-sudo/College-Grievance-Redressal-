@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Submit grievance | CGRS{% endblock %}
+{% block content %}
+<div class="form-shell">
+  <a class="back-link" href="{{ url_for('dashboard') }}">← Back to dashboard</a>
+  <div class="eyebrow">STUDENT SUPPORT</div><h1>Submit a grievance</h1><p class="muted">Describe your concern clearly. Required fields are marked with an asterisk.</p>
+  <form method="post" enctype="multipart/form-data" class="panel form-grid">
+    <div class="field full-width"><label>Grievance category *</label><select name="category" required><option value="">Choose a category</option>{% for c in categories %}<option value="{{ c }}" {% if request.form.get('category')==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+    <div class="field full-width"><label>Subject *</label><input name="subject" required maxlength="180" placeholder="Briefly summarise your concern" value="{{ request.form.get('subject','') }}"></div>
+    <div class="field full-width"><label>Description *</label><textarea name="description" rows="6" required maxlength="5000" placeholder="Explain what happened, when it happened, and what support you need...">{{ request.form.get('description','') }}</textarea></div>
+    <div class="field full-width"><label>Supporting document <small>Optional · Max 5 MB</small></label><input type="file" name="attachment" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.txt"><small class="helper">Accepted formats: PDF, PNG, JPG, DOC, DOCX, TXT.</small></div>
+    <div class="notice full-width"><strong>Before submitting</strong><span>Please avoid including passwords or unnecessary sensitive personal information in your description or attachment.</span></div>
+    <button class="btn primary full full-width" type="submit">Submit grievance →</button>
+  </form>
+</div>
+{% endblock %}

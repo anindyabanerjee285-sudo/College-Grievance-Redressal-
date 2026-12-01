@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Grievances | CGRS{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">CASE REGISTER</div><h1>{% if session.get('role')=='admin' %}All grievances{% else %}Your grievances{% endif %}</h1><p class="muted">{% if session.get('role')=='admin' %}Review all student submissions in one place.{% else %}Review and track the concerns you have submitted.{% endif %}</p></div>{% if session.get('role')=='student' %}<a class="btn primary" href="{{ url_for('new_grievance') }}">＋ Submit grievance</a>{% endif %}</div>
+{% if grievances %}
+<div class="table-wrap"><table><thead><tr><th>Grievance ID</th>{% if session.get('role')=='admin' %}<th>Student</th>{% endif %}<th>Subject</th><th>Category</th><th>Submitted</th><th>Status</th><th></th></tr></thead><tbody>
+{% for g in grievances %}<tr><td class="id-cell">{{ g.grievance_id }}</td>{% if session.get('role')=='admin' %}<td>{{ g.student_name }}<small class="subline">{{ g.roll_number }}</small></td>{% endif %}<td class="subject-cell">{{ g.subject }}</td><td>{{ g.category }}</td><td>{{ g.created_at|pretty_date }}</td><td><span class="status status-{{ g.status|lower|replace(' ','-') }}">{{ g.status }}</span></td><td><a class="text-link" href="{{ url_for('grievance_detail', gid=g.grievance_id) }}">{% if session.get('role')=='admin' %}Manage{% else %}View{% endif %} →</a></td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<div class="empty-state"><div class="empty-icon">▤</div><h3>No grievances found</h3><p>There are no submitted grievances to display.</p>{% if session.get('role')=='student' %}<a class="btn primary" href="{{ url_for('new_grievance') }}">Submit a grievance</a>{% endif %}</div>{% endif %}
+{% endblock %}

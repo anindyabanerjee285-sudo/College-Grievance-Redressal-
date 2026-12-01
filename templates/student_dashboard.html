@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Student dashboard | CGRS{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><div class="eyebrow">STUDENT OVERVIEW</div><h1>Welcome, {{ session.get('display_name') }}</h1><p class="muted">Here’s an overview of your submitted grievances.</p></div>
+  <a class="btn primary" href="{{ url_for('new_grievance') }}">＋ Submit a grievance</a>
+</div>
+<div class="stats-grid">
+  <div class="stat-card"><span>Total grievances</span><strong>{{ grievances|length }}</strong><small>All submissions</small></div>
+  <div class="stat-card"><span>In progress</span><strong>{{ grievances|selectattr('status','ne','Resolved')|list|length }}</strong><small>Awaiting closure</small></div>
+  <div class="stat-card"><span>Resolved</span><strong>{{ grievances|selectattr('status','equalto','Resolved')|list|length }}</strong><small>Closed cases</small></div>
+</div>
+<div class="section-heading"><div><h2>Your grievances</h2><p class="muted">Select a case to view its details and status history.</p></div><a href="{{ url_for('grievances') }}" class="text-link">View all →</a></div>
+{% if grievances %}
+<div class="table-wrap"><table><thead><tr><th>Grievance ID</th><th>Subject</th><th>Category</th><th>Submitted</th><th>Status</th><th></th></tr></thead><tbody>
+{% for g in grievances %}<tr><td class="id-cell">{{ g.grievance_id }}</td><td class="subject-cell">{{ g.subject }}</td><td>{{ g.category }}</td><td>{{ g.created_at|pretty_date }}</td><td><span class="status status-{{ g.status|lower|replace(' ','-') }}">{{ g.status }}</span></td><td><a class="text-link" href="{{ url_for('grievance_detail', gid=g.grievance_id) }}">Details →</a></td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}
+<div class="empty-state"><div class="empty-icon">▤</div><h3>No grievances yet</h3><p>When you submit a concern, it will appear here.</p><a class="btn primary" href="{{ url_for('new_grievance') }}">Submit your first grievance</a></div>
+{% endif %}
+{% endblock %}

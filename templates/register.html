@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Student registration | CGRS{% endblock %}
+{% block content %}
+<div class="form-shell narrow">
+  <a class="back-link" href="{{ url_for('index') }}">← Back to sign in</a>
+  <div class="eyebrow">STUDENT PORTAL</div><h1>Create your account</h1><p class="muted">Enter your personal and academic details to get started.</p>
+  <form method="post" class="panel form-grid">
+    <div class="field full-width"><label>Full name</label><input name="name" required maxlength="100" placeholder="Your full name" value="{{ request.form.get('name','') }}"></div>
+    <div class="field"><label>Roll number</label><input name="roll_number" required maxlength="40" placeholder="Your roll number" value="{{ request.form.get('roll_number','') }}"></div>
+    <div class="field"><label>Phone number</label><input name="phone" required type="tel" minlength="7" maxlength="20" placeholder="Your phone number" value="{{ request.form.get('phone','') }}"></div>
+    <div class="field full-width"><label>College email</label><input name="email" required type="email" placeholder="you@college.edu" value="{{ request.form.get('email','') }}"></div>
+    <div class="field full-width"><label>Password <small>At least 8 characters</small></label><input name="password" required type="password" minlength="8" autocomplete="new-password" placeholder="Create a strong password"></div>
+    <button class="btn primary full full-width" type="submit">Create student account →</button>
+  </form>
+</div>
+{% endblock %}

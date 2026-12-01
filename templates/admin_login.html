@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Admin login | CGRS{% endblock %}
+{% block content %}
+<div class="form-shell narrow">
+  <a class="back-link" href="{{ url_for('index') }}">← Student portal</a>
+  <div class="eyebrow">AUTHORIZED ACCESS</div><h1>Administrator sign in</h1><p class="muted">Sign in to review, assign and resolve grievances.</p>
+  <form method="post" class="panel">
+    <label>Admin ID</label><input name="admin_id" required placeholder="Enter admin ID" autocomplete="username">
+    <label>Password</label><input name="password" type="password" required placeholder="Enter password" autocomplete="current-password">
+    <button class="btn primary full" type="submit">Open admin dashboard →</button>
+  </form>
+  <p class="small-note">Demo credentials are listed in the project README.</p>
+</div>
+{% endblock %}
